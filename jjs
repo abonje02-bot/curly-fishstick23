@@ -1,0 +1,11 @@
+FROM public.ecr.aws/d3j8x8q7/olympus-base-python:latest
+
+WORKDIR /app
+
+COPY . .
+
+# Pre-install deps at build time so tests can run in the offline runtime.
+RUN if [ -f pyproject.toml ]; then pip install --system -e . || pip install --system .; \
+    elif [ -f requirements.txt ]; then pip install --system -r requirements.txt; fi
+
+CMD ["/bin/bash"]
